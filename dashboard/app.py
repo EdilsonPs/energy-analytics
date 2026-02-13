@@ -4,6 +4,7 @@ import pandas as pd
 import altair as alt
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 if "ultimo_carregamento" not in st.session_state:
@@ -13,7 +14,8 @@ API_BASE = "https://energy-analytics-api.onrender.com"
 
 
 status = "online"  # vindo da sua verificação
-agora = datetime.now().strftime("%H:%M:%S")
+agora = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%H:%M:%S")
+
 
 col1, col2 = st.columns(2)
 
