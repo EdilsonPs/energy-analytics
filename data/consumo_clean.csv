@@ -1,0 +1,99 @@
+classe,ano,consumo
+Comercial,2011,3217
+Comercial,2012,4519
+Comercial,2013,6305
+Comercial,2014,6837
+Comercial,2015,6838
+Comercial,2016,8981
+Comercial,2017,15426
+Comercial,2018,17100
+Comercial,2019,19704
+Comercial,2020,20297
+Comercial,2021,24940
+Comercial,2022,28573
+Comercial,2023,33112
+Comercial,2024,39747
+Consumo Proprio,2011,162
+Consumo Proprio,2012,208
+Consumo Proprio,2013,182
+Consumo Proprio,2014,0
+Consumo Proprio,2015,0
+Consumo Proprio,2016,159
+Consumo Proprio,2017,181
+Consumo Proprio,2018,159
+Consumo Proprio,2019,143
+Consumo Proprio,2020,119
+Consumo Proprio,2021,166
+Consumo Proprio,2022,101
+Consumo Proprio,2023,96
+Consumo Proprio,2024,101
+Industrial,2011,106998
+Industrial,2012,113485
+Industrial,2013,117804
+Industrial,2014,111665
+Industrial,2015,106416
+Industrial,2016,113194
+Industrial,2017,128466
+Industrial,2018,138370
+Industrial,2019,138938
+Industrial,2020,142374
+Industrial,2021,158607
+Industrial,2022,163082
+Industrial,2023,169310
+Industrial,2024,181789
+Poder Publico,2011,66
+Poder Publico,2012,74
+Poder Publico,2013,69
+Poder Publico,2014,70
+Poder Publico,2015,78
+Poder Publico,2016,74
+Poder Publico,2017,269
+Poder Publico,2018,186
+Poder Publico,2019,201
+Poder Publico,2020,327
+Poder Publico,2021,483
+Poder Publico,2022,597
+Poder Publico,2023,548
+Poder Publico,2024,874
+Residencial,2011,0
+Residencial,2012,0
+Residencial,2013,0
+Residencial,2014,0
+Residencial,2015,0
+Residencial,2016,0
+Residencial,2017,4
+Residencial,2018,4
+Residencial,2019,4
+Residencial,2020,5
+Residencial,2021,5
+Residencial,2022,4
+Residencial,2023,4
+Residencial,2024,8
+Rural,2011,95
+Rural,2012,221
+Rural,2013,188
+Rural,2014,229
+Rural,2015,210
+Rural,2016,518
+Rural,2017,768
+Rural,2018,1783
+Rural,2019,2040
+Rural,2020,2264
+Rural,2021,2477
+Rural,2022,4567
+Rural,2023,4807
+Rural,2024,5729
+Servico Publico,2011,2125
+Servico Publico,2012,2170
+Servico Publico,2013,2155
+Servico Publico,2014,2232
+Servico Publico,2015,2115
+Servico Publico,2016,2228
+Servico Publico,2017,2922
+Servico Publico,2018,3066
+Servico Publico,2019,3536
+Servico Publico,2020,3939
+Servico Publico,2021,4758
+Servico Publico,2022,5240
+Servico Publico,2023,6254
+Servico Publico,2024,8783
