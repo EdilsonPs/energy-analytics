@@ -3,31 +3,41 @@ import requests
 import pandas as pd
 import altair as alt
 from datetime import datetime
+from pathlib import Path
 
-from datetime import datetime
+
+if "ultimo_carregamento" not in st.session_state:
+    st.session_state.ultimo_carregamento = None
+
+API_BASE = "https://energy-analytics-api.onrender.com"
+
 
 status = "online"  # vindo da sua verificação
 agora = datetime.now().strftime("%H:%M:%S")
 
 col1, col2 = st.columns(2)
 
-col1.metric("Status API", "Online" if status == "online" else "Offline")
+col1.metric("Status API", "Deploy ✅" if status == "online" else "Offline")
 col2.metric("Última verificação", agora)
 
 with st.expander("⚙ Pipeline de dados"):
     st.markdown("""
 **Fonte:** API REST construída em FastAPI  
+**Hospedagem:** Render (cloud)  
 **Formato:** JSON  
 **Transformação:** pandas  
-**Uso:** previsão de série temporal
-""")
+**Uso:** previsão de série temporal""")  
+
+ 
     st.info("""
 Este dashboard consome dados em tempo real via API REST desenvolvida em FastAPI.
 A arquitetura separa ingestão, processamento e modelagem,
 permitindo escalabilidade e manutenção independente.
 """)
+    st.markdown(""" ⚠ **Observação:** por estar em instância gratuita no Render, o primeiro acesso após período de inatividade pode levar cerca de **30–60 segundos** enquanto o serviço é inicializado.
+""")
     st.markdown("""
-📡 **FastAPI → Processamento pandas → Modelo Prophet → Dashboard**
+📡 **FastAPI (Render Cloud) → Processamento pandas → Modelo Prophet → Dashboard**
 """)
     
 
@@ -49,7 +59,9 @@ O conjunto de dados representa diferentes perfis de demanda energética — como
     col1, col2 = st.columns([1,6])
 
     with col1:
-        st.image("../data/epe_lg.png", width=120)
+        img_path = Path(__file__).parent.parent / "data" / "epe_lg.png"
+        st.image(img_path, width=120)
+
 
     with col2:
         st.markdown("Fonte dos dados: [Empresa de Pesquisa Energética](https://www.epe.gov.br)")
@@ -72,11 +84,12 @@ classe = st.selectbox("Escolha a classe:", classes)
 
 if st.button("Carregar dados"):
 
-    url = f"http://127.0.0.1:8000/consumo?classe={classe}"
+    url = f"{API_BASE}/consumo?classe={classe}"
 
     try:
-        response = requests.get(url)
-        dados = response.json()
+        with st.spinner("Carregando dados da API..."):
+            response = requests.get(url)
+            dados = response.json()
 
         df = pd.DataFrame(dados)
 
@@ -163,7 +176,7 @@ if st.button("Gerar previsão"):
     # ------------------------
 
     hist_resp = requests.get(
-        f"http://127.0.0.1:8000/consumo?classe={classe}"
+        f"{API_BASE}/consumo?classe={classe}"
     )
 
     hist = pd.DataFrame(hist_resp.json())
@@ -182,7 +195,7 @@ if st.button("Gerar previsão"):
     }
 
     resp = requests.post(
-        "http://127.0.0.1:8000/forecast",
+        f"{API_BASE}/forecast",
         json=payload
     ).json()
 
